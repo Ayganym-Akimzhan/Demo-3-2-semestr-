@@ -1,0 +1,474 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Blogger Dashboard</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        display: flex;
+        font-family: sans-serif;
+        min-height: 100vh;
+      }
+
+      navbar {
+        display: flex;
+        flex-direction: column;
+        gap: 30px;
+        width: 300px;
+        min-width: 300px;
+        border-right: 2px solid black;
+        min-height: 100vh;
+        background-color: gainsboro;
+      }
+      nav {
+        display: flex;
+        gap: 10px;
+        align-items: center;
+        border-bottom: 2px solid black;
+        padding: 10px;
+      }
+      .n {
+        display: flex;
+        gap: 10px;
+        background-color: white;
+        align-items: center;
+        border: 2px solid black;
+        width: 90%;
+        margin: 0 auto;
+        box-shadow: 0px 5px 0px black;
+        padding: 5px;
+        cursor: pointer;
+      }
+      .n:hover {
+        filter: brightness(80%);
+      }
+      .img {
+        width: 50px;
+        height: 50px;
+        object-fit: cover;
+      }
+
+      .info {
+        display: flex;
+        flex-direction: column;
+        gap: 30px;
+        width: 100%;
+        padding-bottom: 50px;
+      }
+
+      .top {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        border-bottom: 2px solid black;
+        padding: 20px 50px;
+        width: 100%;
+        height: 80px;
+      }
+      .nez {
+        display: flex;
+        gap: 10px;
+        justify-content: center;
+        align-items: center;
+      }
+      .avatar {
+        width: 50px;
+        height: 50px;
+        border-radius: 50%;
+        object-fit: cover;
+      }
+
+      .d {
+        background-color: black;
+        height: 30px;
+        width: 30px;
+        border-radius: 50%;
+        border: 1px solid white;
+        cursor: pointer;
+      }
+      .l {
+        background-color: white;
+        border: 1px solid black;
+        height: 30px;
+        width: 30px;
+        border-radius: 50%;
+        cursor: pointer;
+      }
+
+      .center {
+        display: flex;
+        flex-direction: column;
+        gap: 30px;
+        padding: 0 50px;
+      }
+      .int1,
+      .int2 {
+        display: flex;
+        gap: 20px;
+        flex-wrap: wrap;
+      }
+
+      input {
+        padding: 10px;
+        border: 2px solid black;
+        border-radius: 5px;
+      }
+
+      .nameinput {
+        width: 350px;
+        height: 50px;
+        font-size: 18px;
+      }
+      .ageinput {
+        width: 150px;
+        height: 50px;
+        font-size: 18px;
+      }
+      .titleinput {
+        width: 350px;
+        height: 100px;
+        font-size: 18px;
+      }
+      .imageinput {
+        width: 170px;
+        height: 100px;
+      }
+
+      .black {
+        background-color: black;
+        color: white;
+        height: 50px;
+        width: 160px;
+        font-size: 20px;
+        border-radius: 10px;
+        cursor: pointer;
+        border: 2px solid black;
+      }
+      .white {
+        color: black;
+        background-color: white;
+        border: 2px solid black;
+        height: 50px;
+        width: 160px;
+        font-size: 20px;
+        border-radius: 10px;
+        cursor: pointer;
+      }
+      .black:hover {
+        color: black;
+        background-color: white;
+      }
+      .white:hover {
+        background-color: black;
+        color: white;
+      }
+
+      .result {
+        padding: 0 50px;
+      }
+      .table-container {
+        width: 100%;
+        overflow-x: auto;
+      }
+      .table {
+        display: flex;
+        padding: 15px;
+        gap: 200px;
+        height: auto;
+        background-color: aliceblue;
+        min-width: 600px;
+      }
+      .column-block {
+        flex: 1;
+        min-width: 100px;
+      }
+
+      .darkmode {
+        background-color: #1a1a1a;
+        color: white;
+      }
+      .darkmode navbar {
+        background-color: #333;
+        border-right: 2px solid #555;
+      }
+      .darkmode .n {
+        background-color: black;
+        border-color: #555;
+        box-shadow: 0px 5px 0px #555;
+      }
+      .darkmode .top {
+        border-bottom: 2px solid #555;
+      }
+      .darkmode .table {
+        background-color: black;
+      }
+      .darkmode input {
+        background-color: #333;
+        color: white;
+        border-color: #555;
+      }
+      .blog {
+        display: none;
+      }
+
+      .message {
+        display: flex;
+        gap: 250px;
+      }
+      .titleResult {
+        width: 150px;
+      }
+      @media screen and (max-width: 800px) {
+        body {
+          flex-direction: column;
+        }
+
+        navbar {
+          width: 100%;
+          min-width: 0;
+          height: auto;
+          min-height: auto;
+          border-right: none;
+          border-bottom: 2px solid black;
+          padding-bottom: 20px;
+        }
+
+        nav {
+          justify-content: center;
+        }
+
+        .n {
+          max-width: 300px;
+        }
+
+        .info {
+          padding-bottom: 20px;
+        }
+
+        .top {
+          padding: 10px 20px;
+          flex-direction: row;
+        }
+
+        .center {
+          padding: 0 20px;
+          gap: 20px;
+        }
+
+        .int1,
+        .int2 {
+          flex-direction: column;
+          width: 100%;
+        }
+
+        .nameinput,
+        .ageinput,
+        .titleinput,
+        .imageinput,
+        .black,
+        .white {
+          width: 100%;
+          max-width: 100%;
+        }
+
+        .result {
+          padding: 0 20px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <navbar class="blog">
+      <nav>
+        <img
+          class="img"
+          src="images/❱ blue pixel png Background Removed.png"
+          alt="Logo"
+        />
+        <h2>blogger</h2>
+      </nav>
+      <div class="n">
+        <img class="img" src="images/ -32.jpg" alt="Icon" />
+        <h3>Add blogs</h3>
+      </div>
+      <div class="n">
+        <img class="img" src="images/ -32.jpg" alt="Icon" />
+        <h3>Blog lists</h3>
+      </div>
+      <div class="n">
+        <img class="img" src="images/ -32.jpg" alt="Icon" />
+        <h3>Subscriptions</h3>
+      </div>
+    </navbar>
+
+    <div class="info">
+      <div class="top">
+        <div
+          class="admin"
+          style="display: flex; gap: 20px; align-items: center"
+        >
+          <img
+            class="menu"
+            style="width: 30px; height: 25px"
+            src="images/icon-menu.svg"
+          />
+
+          <h4>Admin panel</h4>
+        </div>
+        <div class="nez">
+          <button class="d" title="Dark Mode"></button>
+          <button class="l" title="Light Mode"></button>
+          <img class="avatar" src="images/Batman lego.jpg" alt="Avatar" />
+        </div>
+      </div>
+
+      <div class="center">
+        <div class="int1">
+          <input
+            class="nameinput"
+            type="text"
+            placeholder="write your name .."
+          />
+          <input
+            class="ageinput"
+            type="number"
+            placeholder="Type your age .."
+          />
+          <button class="black">Add</button>
+          <button class="white">Clear</button>
+        </div>
+        <div class="int2">
+          <input
+            class="titleinput"
+            type="text"
+            placeholder="write your title .."
+          />
+          <input class="imageinput" type="file" accept="image/*" />
+        </div>
+      </div>
+
+      <div class="result">
+        <p>All blogs</p>
+
+        <div class="table-container">
+          <div class="table">
+            <h2>Author name</h2>
+            <h2>Blog title</h2>
+
+            <h2>Date</h2>
+
+            <h2>Action</h2>
+          </div>
+
+          <div
+            class="showMessage"
+            style="
+              display: flex;
+              flex-direction: column;
+              gap: 30px;
+              margin-top: 20px;
+            "
+          ></div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      //menu
+      const menu = document.querySelector(".menu");
+      const navbar = document.querySelector(".blog");
+
+      menu.addEventListener("click", function () {
+        navbar.classList.toggle("blog");
+
+        if (menu.getAttribute("src") === "images/icon-menu.svg") {
+          menu.setAttribute("src", "images/icon-close.svg");
+        } else {
+          menu.setAttribute("src", "images/icon-menu.svg");
+        }
+      });
+      //menu
+      //
+
+      //dark and light mode
+      const darkBut = document.querySelector(".d");
+      const lightBut = document.querySelector(".l");
+
+      darkBut.addEventListener("click", function () {
+        document.body.classList.add("darkmode");
+        document.body.classList.remove("lightmode");
+      });
+      lightBut.addEventListener("click", function () {
+        document.body.classList.add("lightmode");
+        document.body.classList.remove("darkmode");
+      });
+      //dark and light mode
+
+      //
+      //messages
+      const Addbut = document.querySelector(".black");
+      const ClearBut = document.querySelector(".white");
+
+      const showMessage = document.querySelector(".showMessage");
+      const nameinput = document.querySelector(".nameinput");
+      const ageinput = document.querySelector(".ageinput");
+      const titleinput = document.querySelector(".titleinput");
+      const imageinput = document.querySelector(".imageinput");
+
+      //add btn
+      Addbut.addEventListener("click", function () {
+        if (!nameinput.value || !titleinput.value) {
+          alert("Please fill in name and title");
+          return;
+        } else {
+          const file = imageinput.files[0];
+          let imageUrl = "images/Batman lego.jpg"; // Default if no image is uploaded
+
+          // 2. If a file exists, create a temporary URL for it
+          if (file) {
+            imageUrl = URL.createObjectURL(file);
+          }
+
+          //
+          const message = document.createElement("div");
+          message.innerHTML = `<div class="message">
+               <h2 class="nameResult"></h2>
+               <h2 class="titleResult"></h2>
+               <h2 class="dateResult"></h2>
+               <img src="${imageUrl}" class="avatar" style="margin-right: 10px;">
+              </div>`;
+
+          message.style.backgroundColor = "gainsboro";
+          message.style.padding = "15px";
+          message.style.display = "flex";
+          message.style.flexDirection = "row";
+          message.style.borderRadius = "10px";
+
+          const nameResult = message.querySelector(".nameResult");
+          const titleResult = message.querySelector(".titleResult");
+          const dateResult = message.querySelector(".dateResult");
+
+          nameResult.textContent = nameinput.value;
+          titleResult.textContent = titleinput.value;
+          dateResult.textContent = new Date().toLocaleDateString();
+          showMessage.appendChild(message);
+          imageinput.value = "";
+        }
+      });
+
+      //clear btn
+      ClearBut.addEventListener("click", function () {
+        nameinput.value = "";
+        ageinput.value = "";
+        titleinput.value = "";
+
+        showMessage.innerHTML = "";
+      });
+    </script>
+  </body>
+</html>
